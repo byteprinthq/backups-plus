@@ -11,6 +11,7 @@ return [
     'save' => '保存',
     'delete' => '删除',
     'stop' => '停止',
+    'retry' => '正在重试，第 :try 次，共 :of 次。',
     'download' => '下载',
     'restore' => '恢复',
     'restore_all' => '全部恢复',

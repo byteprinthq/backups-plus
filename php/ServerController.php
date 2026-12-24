@@ -449,6 +449,7 @@ final readonly class ServerController
 
         return [
             'id' => $run->id, 'kind' => $run->kind, 'status' => $run->status, 'step' => $run->step, 'percent' => $run->percent, 'now' => $run->now === null || str_starts_with($run->now, Files::HOME) ? null : $run->now, 'stopping' => $run->stopping,
+            'retry' => $run->status === 'running' && isset($data['retry']) ? ['try' => $data['retry']['try'], 'of' => $data['retry']['of'], 'message' => Refusal::words($data['retry']['code'])] : null,
             'message' => $run->code === null ? null : Refusal::words($run->code), 'remarks' => array_map(Refusal::words(...), $data['remarks'] ?? []), 'not_held' => $run->code === 'not_held' ? array_diff_key($data['not_held'] ?? [], ['sum' => 0]) : null, 'not_back' => $data['not_back'] ?? [], 'safety_at' => $run->kind === 'restore' && isset($data['saved']) ? Saved::query()->find($data['saved'])?->made_at->toIso8601String() : null,
             'note' => $data['note'] ?? null, 'to' => $data['to'] ?? null, 'name' => $data['name'] ?? null, 'made' => $data['made'] ?? null, 'how' => $data['how'] ?? null, 'count' => $data['count'] ?? null,
             'result' => array_intersect_key($data['result'] ?? [], array_flip(['files', 'size', 'same', 'deleted'])), 'user' => $run->user_id,

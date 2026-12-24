@@ -11,6 +11,7 @@ return [
     'save' => 'Save',
     'delete' => 'Delete',
     'stop' => 'Stop',
+    'retry' => 'Trying again, attempt :try of :of.',
     'download' => 'Download',
     'restore' => 'Bring back',
     'restore_all' => 'Bring back everything',

@@ -48,6 +48,8 @@ export interface Run {
     now: string | null;
     stopping: boolean;
     message: string | null;
+    /** A step did not work and is tried again. */
+    retry: { try: number; of: number; message: string } | null;
     remarks: string[];
     /** Files that would be lost for good, so nothing was changed yet. */
     not_held: { files: string[]; count: number; hidden: number; unseen: number } | null;

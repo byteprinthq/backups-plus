@@ -975,6 +975,8 @@ final class Worker
         // Two more tries for a backup and for deleting; and for everything while the node is only busy with something else.
         $patient = $code === 'busy' ? 40 : (in_array($run->kind, ['backup', 'forget', 'mark', 'check'], true) ? 2 : 0);
         if (in_array($code, self::PASSING, true) && $run->tries < $patient && ! $run->stopping) {
+            // Said on the page: that it is tried again, and why. A node that is only busy is just waited for.
+            $code === 'busy' || $run->note(['retry' => ['try' => $run->tries + 2, 'of' => $patient + 1, 'code' => $code]]);
             $run->update(['tries' => $run->tries + 1, 'starts' => 0, 'job' => $code === 'busy' ? $run->job : null]);
             // It is saved; only the question what is in it has no answer yet.
             if ($code !== 'busy' && $run->step === 'proving') {

@@ -11,6 +11,7 @@ return [
     'save' => 'Enregistrer',
     'delete' => 'Supprimer',
     'stop' => 'Arrêter',
+    'retry' => 'Nouvel essai, tentative :try sur :of.',
     'download' => 'Télécharger',
     'restore' => 'Restaurer',
     'restore_all' => 'Tout restaurer',

@@ -66,6 +66,11 @@ function Busy({ uuid, run, may }: { uuid: string; run: Run; may: May }) {
                         <p className='bakplus:truncate bakplus:text-sm bakplus-quiet'>
                             {run.stopping ? t('step.stopping') : step} {run.now && <bdi dir='ltr'>{run.now}</bdi>}
                         </p>
+                        {run.retry && (
+                            <p className='bakplus:text-sm bakplus-quiet'>
+                                {t('retry', { try: run.retry.try, of: run.retry.of })} <span>{run.retry.message}</span>
+                            </p>
+                        )}
                     </div>
                     {mayStop && (
                         <Button size='small' isSecondary disabled={asked || run.stopping} onClick={() => void stop()}>

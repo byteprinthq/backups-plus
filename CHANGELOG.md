@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A backup that is tried again says so, with the reason and which attempt it is
+
 ## 1.0.0
 
 - First version: encrypted backups that only store what changed, plans, rules, restore of files, folders, everything and databases, storages on the node, S3 and SFTP, a second storage, checks with a trial, an overview and mails
