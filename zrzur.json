@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "kinds": [
+        {"id": "backup_failed", "group": "backups", "for": ["person", "event"], "on": true, "mail": true},
+        {"id": "backup_incomplete", "group": "backups", "for": ["person", "event"], "on": true, "mail": true},
+        {"id": "backup_late", "group": "backups", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "restore_done", "group": "backups", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "restore_failed", "group": "backups", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "backup_done", "group": "backups", "for": ["person", "event"], "on": false, "mail": false},
+        {"id": "storage_failed", "group": "backups", "for": ["event"], "on": true, "mail": true},
+        {"id": "copy_failed", "group": "backups", "for": ["event"], "on": true, "mail": true}
+    ]
+}

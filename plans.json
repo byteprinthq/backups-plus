@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "games": "all",
+    "closing": "stays",
+    "limits": {
+        "hours": {
+            "type": "number",
+            "min": 1,
+            "max": 168,
+            "default": 1,
+            "unit": ""
+        }
+    }
+}

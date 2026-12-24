@@ -1,0 +1,21 @@
+{
+  "id": "backups-plus",
+  "name": "Backups",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Encrypted backups that only save what changed, with single files to bring back, a plan and regular checks.",
+  "provider": "Backups\\BackupsProvider",
+  "autoload": { "Backups\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0", "extensions": { "node": "^1.2" } },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "bakplus",
+    "screens": [
+      { "id": "main", "area": "server", "path": "backups-plus", "permission": ["ext.backups-plus.view"], "when": { "runtime": true }, "nav": { "label": "Backups Plus", "icon": "archive-restore", "order": 45 } },
+      { "id": "admin", "area": "admin", "path": "backups-plus", "nav": { "label": "Backups Plus", "icon": "archive-restore", "order": 61 } }
+    ]
+  }
+}
