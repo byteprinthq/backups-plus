@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- Clicks in other extensions no longer use up the number of requests allowed here
+- Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.
+- A backup you look into and its folders are steps too: the browser's back button goes one folder up and then to the list instead of leaving the page.
+- Every page of the panel starts faster: the addresses of Backups are only read when somebody asks for them
+
 ## 1.0.1
 
 - A backup that is tried again says so, with the reason and which attempt it is

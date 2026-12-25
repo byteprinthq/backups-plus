@@ -7,13 +7,15 @@ import Games from './Games';
 import PlaceDialog from './PlaceDialog';
 import Places from './Places';
 import Servers from './Servers';
+import { useAddress } from '../step';
 
 const tabs = ['servers', 'places', 'games'] as const;
 
 export default function Page() {
     const { t, ready, wordless, dir } = useWords();
     const { data, error, isFetching, refetch } = useSetup();
-    const [tab, setTab] = useState<(typeof tabs)[number]>('servers');
+    const [asked, setTab] = useAddress('tab');
+    const tab = tabs.find((one) => one === asked) ?? 'servers';
     const [first, setFirst] = useState(false);
     const none = data?.places.length === 0;
     return (
@@ -55,7 +57,7 @@ export default function Page() {
                                     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
                                     if (!step) return;
                                     const next = tabs[(tabs.indexOf(tab) + (dir === 'rtl' ? -step : step) + tabs.length) % tabs.length] ?? tab;
-                                    setTab(next);
+                                    setTab(next, true);
                                     document.getElementById(`bakplus-tab-${next}`)?.focus();
                                 }}>
                                     {t(`admin.tab_${one}`)}

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 // /api/client/servers/{server}/extensions/backups-plus. Every action checks the rights itself.
 Route::middleware(Plain::class)->group(function (): void {
     Route::get('/', [ServerController::class, 'index']);
-    Route::post('/', [ServerController::class, 'make'])->middleware('throttle:20,10');
+    Route::post('/', [ServerController::class, 'make'])->middleware('throttle:20,10,backups-make');
     Route::post('/delete', [ServerController::class, 'destroy']);
     Route::post('/release', [ServerController::class, 'release']);
     Route::put('/plan', [ServerController::class, 'plan']);

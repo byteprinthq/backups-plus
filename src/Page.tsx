@@ -9,6 +9,7 @@ import PlanDialog, { useSentence } from './Plan';
 import Restore from './Restore';
 import Runs from './Runs';
 import { useWords, why } from './words';
+import { useAddress } from './step';
 
 type Open = { what: 'make' | 'plan' } | { what: 'look' | 'restore' | 'compare' | 'delete' | 'note'; id: number };
 
@@ -18,9 +19,13 @@ export default function Page() {
     const { uuid } = useCurrentServerRequired().attributes;
     const { t, ready, wordless, dir } = useWords();
     const { data, error, isFetching, refetch } = useOverview(uuid);
-    const [open, setOpen] = useState<Open | null>(null);
+    const [dialog, setDialog] = useState<Open | null>(null);
+    // A look into a backup is a step of the browser, a dialog is not.
+    const [inside, look] = useAddress('inside', 'folder');
+    const open: Open | null = inside ? { what: 'look', id: Number(inside) } : dialog;
+    const setOpen = (next: Open) => (next.what === 'look' ? look(String(next.id)) : setDialog(next));
     const [shown, setShown] = useState(SHOWN);
-    const close = () => setOpen(null);
+    const close = () => (inside ? look('', true) : setDialog(null));
     const backup = open && 'id' in open ? data?.backups.find((one) => one.id === open.id) : undefined;
     const busy = data?.runs.some((run) => isBusy(run) && run.kind !== 'forget' && run.kind !== 'mark') ?? false;
     const make = data?.may.make && data.place && (

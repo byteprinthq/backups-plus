@@ -35,7 +35,10 @@ final class BackupsProvider extends ExtensionProvider
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), Options::form()));
         $right = fn (string $key): string => (string) trans("ext-backups-plus::settings.right_$key");
         $this->registerPermissions($right('all'), array_combine(Guard::RIGHTS, array_map($right, Guard::RIGHTS)));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([TickCommand::class, KeyCommand::class, DatabaseCommand::class]);
         $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('backups-plus:tick')->everyMinute()->when(TickCommand::waits(...))->withoutOverlapping(5)->runInBackground());
         $this->wrapAction(SendsServerPower::class, fn (SendsServerPower $inner): SendsServerPower => new HoldsPower($inner));

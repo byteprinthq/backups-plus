@@ -5,6 +5,7 @@ import { address, type Backup, type Item, type Overview, refresh, useListing } f
 import { Problem } from './parts';
 import Restore from './Restore';
 import { useWords, why } from './words';
+import { useAddress } from './step';
 
 const join = (folder: string, name: string) => (folder ? `${folder}/${name}` : name);
 const SHOWN = 300;
@@ -13,7 +14,7 @@ const SHOWN = 300;
 export default function Look({ backup, overview, onClose }: { backup: Backup; overview: Overview; onClose: () => void }) {
     const { uuid } = useCurrentServerRequired().attributes;
     const { t, dir, day } = useWords();
-    const [folder, setFolder] = useState('');
+    const [folder, setFolder] = useAddress('folder');
     const [search, setSearch] = useState('');
     const [shown, setShown] = useState(SHOWN);
     const [picked, setPicked] = useState<ReadonlyMap<string, Item['kind']>>(new Map());
